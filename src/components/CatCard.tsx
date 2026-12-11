@@ -16,7 +16,11 @@ export function CatCard({catData}:ICatCardProps) {
     return (
         <div>
             <h3>titolo: {breed?.name ?? catData.id}</h3>
-            <img src={catData.url ?? imgSrc} alt={catData.id} width={catData.width}/>
+            <img
+                src={catData.url ?? imgSrc}
+                alt={catData.id}
+                width={+catData.width <= 1024 ? catData.width : 1024}
+            />
             <p>{breed?.temperament ?? dettagli}</p>
         </div>
     );
